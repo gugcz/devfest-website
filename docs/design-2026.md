@@ -2151,7 +2151,7 @@ Places the code contradicts itself or this document. Each needs a decision.
     `workshops` do.
 14. **`file:line` citations drift.** This pass re-cited the whole document
     against the uncommitted tree; token and class names stay the durable
-    reference (`/impeccable doctor` reports drift as truth drift).
+    reference.
 15. ~~**Dead CSS left by the refresh.**~~ Resolved: `.facts` / `.fact*`,
     `--fs-stat`, `.develop` + `print-fade` and `.head-split--ruled` are
     deleted.
@@ -2182,8 +2182,7 @@ Places the code contradicts itself or this document. Each needs a decision.
     drop the card. `LogoMono` is keyed by filename and belongs as a field
     in the partners schema.
 23. ~~**Canvas drift.**~~ Moot: the Pencil canvas left the repo in #473;
-    `docs/design.md` and `.impeccable/design.json` are the only design
-    record (`.claude/rules/design.md`).
+    `docs/design.md` is the only design record (`.claude/rules/design.md`).
 24. ~~**Full-width flat red bands are not an approved large red area.**~~
     Resolved: there is no red band. The accent band variant and its ground token
     are deleted; every `Closer`, the

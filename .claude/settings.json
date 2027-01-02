@@ -83,16 +83,9 @@
         "source": "github",
         "repo": "VeryGoodOpenSource/very-good-claude-code-marketplace"
       }
-    },
-    "impeccable": {
-      "source": {
-        "source": "github",
-        "repo": "pbakaus/impeccable"
-      }
     }
   },
   "enabledPlugins": {
-    "vgv-wingspan@very-good-claude-code-marketplace": true,
-    "impeccable@impeccable": true
+    "vgv-wingspan@very-good-claude-code-marketplace": true
   }
 }

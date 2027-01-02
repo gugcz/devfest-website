@@ -147,9 +147,9 @@ port; outputs and caches stay inside the worktree.
 
 ## Plugins and project tooling
 
-- **Plugins.** `vgv-wingspan` and Impeccable are declared in
+- **Plugins.** `vgv-wingspan` is declared in
   `.claude/settings.json` (`extraKnownMarketplaces` + `enabledPlugins`);
-  Claude Code offers to install them when the repo is trusted. **Where a
+  Claude Code offers to install it when the repo is trusted. **Where a
   plugin skill or agent disagrees with this file, `docs/design.md` or
   `.claude/rules/`, the repo wins.**
 - **`vgv-wingspan`** is the workflow for anything bigger than a small fix:
@@ -160,13 +160,9 @@ port; outputs and caches stay inside the worktree.
   4. `/review` runs the architecture, test-quality and simplicity agents.
   - `/hotfix` for an urgent fix, `/debrief` after an incident.
   - Finish with the project `ship` skill rather than `/create-pr`.
-- **Impeccable**: `/impeccable shape`, `critique`, `audit` and the design hook
-  on UI edits. Reads `docs/product.md` and `docs/design.md` (its
-  `.impeccable/design.json` sidecar comes from `/impeccable document`).
-  Loop: `.claude/rules/design.md`.
 - **Skills** (`.claude/skills/`): `ship` runs the definition of done.
-  `update-docs` keeps the product record, the design record (via
-  Impeccable), the ADRs, CLAUDE.md and README true to the code.
+  `update-docs` keeps the product record, the design record, the
+  ADRs, CLAUDE.md and README true to the code.
 - **Hooks** (`.claude/hooks/`, wired in `.claude/settings.json`):
   - `block-deploy.sh`: [above](#agents-do-not-merge-to-main-and-do-not-deploy).
   - `guard-edits.sh` denies hand edits to build output and lockfiles
@@ -200,7 +196,7 @@ one directly when working outside them.
 | `workshops.md` | `functions/src/workshops/**`, `src/lib/workshops.ts`, `Workshops.tsx`, `workshops.astro` | Seat limits, waitlist order, the app's ticket login |
 | `analytics.md` | `src/lib/firebase.ts`, `analytics.ts`, `consent.ts`, `ads.ts`, `ad-events.ts`, `tracking-gates.ts`, `CookieBanner.astro`, the thank-you pages | GA4 Consent Mode, page views, conversion events, Performance Monitoring, Crashlytics, the Meta and LinkedIn ad tags |
 | `invite.md` | `src/routes/invite/**`, `src/routes/og/invite/**`, `src/lib/invite.ts`, `InviteCta.tsx`, `team.json` | `/invite/<member>` pages, CTA, visual direction |
-| `design.md` | `docs/design.md`, `docs/design-2026.md`, `docs/product.md`, `.impeccable/**`, `src/components/**`, `src/pages/**`, `src/routes/**`, `src/layouts/**`, `src/styles/**` | Impeccable loop, which design record binds which page |
+| `design.md` | `docs/design.md`, `docs/design-2026.md`, `docs/product.md`, `src/components/**`, `src/pages/**`, `src/routes/**`, `src/layouts/**`, `src/styles/**` | Design loop, which design record binds which page |
 | `docs.md` | `docs/**`, `README.md`, `CLAUDE.md`, `.claude/**`, the PR template | README, CLAUDE.md, ADRs, brainstorms, plans, what goes where |
 
 ## Firebase shared project
@@ -253,8 +249,7 @@ conventions: `.claude/rules/backend.md`; endpoints: `.claude/rules/api.md`.
   `verify` check you skipped.
 - Branches: humans `<type>/<slug>`, Claude Code `claude/<slug>`. Dependabot
   opens grouped weekly bumps for the root, `functions/` and Actions.
-- Docs stay true through `update-docs`: `docs/product.md` and ADRs by hand,
-  `docs/design.md` through `/impeccable document`.
+- Docs stay true through `update-docs`.
 
 ## Definition of done
 
