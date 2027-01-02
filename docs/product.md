@@ -1,7 +1,5 @@
 # Product
 
-<!-- impeccable:product-schema 1 -->
-
 Facts below were read out of the repository (`README.md`, `CLAUDE.md`,
 `src/lib/event.ts`, page copy) without a maintainer interview. Every line is
 **[inferred]** until the maintainer confirms it; edit in place, do not add a

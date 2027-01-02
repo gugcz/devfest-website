@@ -1,6 +1,6 @@
 ---
 name: update-docs
-description: Keep devfest-website's documentation true to the code. Updates the product record (docs/product.md), the design record (docs/design.md and .impeccable/design.json, through Impeccable), the ADRs and their index, CLAUDE.md's map, function list and rules table, the path-scoped rules, and README's setup and functions tables after a change, or audits all of them against main. Use when a change alters what a visitor sees, how the site looks, what the functions do, or how the repo is worked on; or when asked to "update the docs", "sync the docs" or "audit the docs".
+description: Keep devfest-website's documentation true to the code. Updates the product record (docs/product.md), the design record (docs/design.md), the ADRs and their index, CLAUDE.md's map, function list and rules table, the path-scoped rules, and README's setup and functions tables after a change, or audits all of them against main. Use when a change alters what a visitor sees, how the site looks, what the functions do, or how the repo is worked on; or when asked to "update the docs", "sync the docs" or "audit the docs".
 ---
 
 # Update docs
@@ -21,8 +21,8 @@ asks when the two disagree.
 
 | What changed | Document | How |
 | --- | --- | --- |
-| What a visitor can do, see or is told: a page, a section, a flow, the audience, a constraint | `docs/product.md` | Edit in place under its existing headings. Keep the `impeccable:product-schema` marker; a fact the maintainer has not confirmed stays **[inferred]**. Never add a second product record. |
-| Tokens, type, spacing, a primitive, a recipe, motion, accessibility | `docs/design.md` and `.impeccable/design.json` | Through Impeccable (step 3). |
+| What a visitor can do, see or is told: a page, a section, a flow, the audience, a constraint | `docs/product.md` | Edit in place under its existing headings. A fact the maintainer has not confirmed stays **[inferred]**. Never add a second product record. |
+| Tokens, type, spacing, a primitive, a recipe, motion, accessibility | `docs/design.md` | By hand (step 3). |
 | Data access, the Firebase split with the mobile app, a new integration or store, security posture | `docs/adr/NNNN-<slug>.md` + `docs/adr/README.md` | New ADR per new decision, added to the index. A reversed one gets a new ADR that supersedes it and `Superseded by NNNN` on the old one. Never rewrite an accepted ADR's decision. |
 | A brainstorm or plan behind the change | `docs/brainstorm/`, `docs/plan/` | Committed in the same PR, never deleted. Mark a plan's steps done if it tracks them; link it from its issue if there is one. |
 | A top-level folder, deployed function, command, hook, skill or rule | `CLAUDE.md` | The repo map, the "functions this repo deploys" list, the commands table, plugins and tooling, the path-scoped rules table. Stays short and always true. |
@@ -33,20 +33,11 @@ asks when the two disagree.
 No row (a refactor, a test, a small fix restoring intended behaviour): no doc
 edit. Say so and stop.
 
-## 3. The design record goes through Impeccable
+## 3. The design record follows the code
 
-1. `/impeccable document` refreshes `docs/design.md` and
-   `.impeccable/design.json` from the code (`src/layouts/BaseLayout.scss`,
-   `src/styles/`, the primitives in `src/components/`). Review its diff: keep
-   every `[MUST]` rule and every statement tied to a token or primitive that
-   exists.
-2. `impeccable context` reports `CONTEXT_STALE`: run `/impeccable doctor` and
-   fix what it names.
-
-Impeccable comes from `.claude/settings.json`. If it is unavailable (a cloud
-session without the plugin): edit `docs/design.md` by hand to match the code,
-say in the PR body that `/impeccable document` did not run, and leave it for
-the maintainer's machine.
+Edit `docs/design.md` by hand to match the code (`src/layouts/BaseLayout.scss`,
+`src/styles/`, the primitives in `src/components/`). Keep every `[MUST]` rule
+and every statement tied to a token or primitive that exists.
 
 ## 4. Write it
 

@@ -29,8 +29,8 @@ paths:
   Conventional Commits type). Commit them in the same PR as the change they
   led to and never delete them. A plan is linked from its issue if there is
   one.
-- **`docs/design.md`** and `.impeccable/design.json` are the design record;
-  **`docs/product.md`** the product record (`.claude/rules/design.md`).
+- **`docs/design.md`** is the design record; **`docs/product.md`** the product
+  record (`.claude/rules/design.md`).
 - **`docs/adapting.md`** is the adopter's checklist: every `SiteConfig`
   field, every feature flag, the assets with the year in them, the
   functions mirror, the workflow lines. A change that adds a config field,

@@ -177,8 +177,8 @@ Everything above, plus:
    `src/pages/privacy-policy.astro`, `src/routes/delete-account.astro` and
    `src/pages/code-of-conduct.astro` for your entity and processors.
 7. **Brand**: the site sets one system sans stack and loads no web font
-   (`docs/design.md`); the design record is yours to replace through the
-   Impeccable loop (`.claude/rules/design.md`). `public/.well-known/` holds
+   (`docs/design.md`); the design record is yours to replace
+   (`.claude/rules/design.md`). `public/.well-known/` holds
    the iOS app links for the DevFest app; replace or delete.
 8. **The organizer's details in content**: `team.json`, `socials.json`,
    the contact desks in `src/pages/contact.astro` (named e-mails), the
